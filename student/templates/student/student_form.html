@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if student %}Edit{% else %}Add{% endif %} Student</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f7f9fc;
+      margin: 0;
+      padding: 40px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #007bff;
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="file"],
+    select {
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .back-link a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>{% if student %}Edit{% else %}Add{% endif %} Student</h1>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div>
+        <label for="id_name">Name:</label>
+        <input id="id_name" type="text" name="name" value="{{ student.name|default:'' }}" required placeholder="Enter full name">
+      </div>
+
+      <div>
+        <label for="id_age">Age:</label>
+        <input id="id_age" type="number" name="age" value="{{ student.age|default:'' }}" required placeholder="Enter age">
+      </div>
+
+      <div>
+        <label for="id_faculty">Faculty:</label>
+        <input id="id_faculty" type="text" name="faculty" value="{{ student.faculty|default:'' }}" placeholder="Enter faculty name">
+      </div>
+
+      <div>
+        <label for="track">Track:</label>
+        <select id="track" name="track" required>
+          <option value="">-- Select Track --</option>
+          {% for track in tracks %}
+            <option value="{{ track.id }}" {% if student.track.id == track.id %}selected{% endif %}>{{ track.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div>
+        <label for="id_img">Image:</label>
+        <input id="id_img" type="file" name="img">
+      </div>
+
+      <button type="submit"> Save</button>
+    </form>
+
+    <div class="back-link">
+      <a href="{% url 'student_list' %}">← Back to Student List</a>
+    </div>
+  </div>
+</body>
+</html>

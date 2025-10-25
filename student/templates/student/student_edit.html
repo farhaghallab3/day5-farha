@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div style="max-width: 600px; margin: 40px auto; background: #fff; padding: 30px 40px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+
+  <h2 style="text-align: center; margin-bottom: 25px; color: #333; font-weight: 700;">
+    {% if student %} Edit Student{% else %} Add Student{% endif %}
+  </h2>
+
+  <form method="post" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 15px;">
+    {% csrf_token %}
+
+    <div>
+      <label for="id_name" style="font-weight: 600; color: #555;">Name:</label>
+      <input id="id_name" type="text" name="name" value="{{ student.name }}" required
+             style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; margin-top: 5px;">
+    </div>
+
+    <div>
+      <label for="id_faculty" style="font-weight: 600; color: #555;">Faculty:</label>
+      <input id="id_faculty" type="text" name="faculty" value="{{ student.faculty }}"
+             style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; margin-top: 5px;">
+    </div>
+
+    <div>
+      <label for="id_age" style="font-weight: 600; color: #555;">Age:</label>
+      <input id="id_age" type="number" name="age" value="{{ student.age }}"
+             style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; margin-top: 5px;">
+    </div>
+
+    <div>
+      <label for="id_track" style="font-weight: 600; color: #555;">Track:</label>
+      <select id="id_track" name="track" required
+              style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; margin-top: 5px;">
+        <option value="" disabled selected>-- Select Track --</option>
+        {% for track in tracks %}
+          <option value="{{ track.id }}" {% if student.track and student.track.id == track.id %}selected{% endif %}>
+            {{ track.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label for="id_img" style="font-weight: 600; color: #555;">Profile Image:</label>
+      <input id="id_img" type="file" name="img"
+             style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 8px; margin-top: 5px;">
+    </div>
+
+    <button type="submit" 
+            style="background-color: #007bff; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s;">
+       Save
+    </button>
+  </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Students in {{ track.name }}</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f7f9fc;
+      margin: 0;
+      padding: 40px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: #222;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      padding: 25px 35px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      background: #f2f6fc;
+      padding: 12px 18px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+
+    li:hover {
+      background: #e9f1ff;
+    }
+
+    .no-students {
+      text-align: center;
+      color: #777;
+      font-style: italic;
+      margin: 20px 0;
+    }
+
+    .back-btn {
+      display: inline-block;
+      background-color: #007bff;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      margin-top: 25px;
+      transition: background 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .track-title {
+      text-align: center;
+      color: #007bff;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Students Enrolled</h1>
+    <div class="track-title">Track: {{ track.name }}</div>
+
+    {% if students %}
+      <ul>
+        {% for student in students %}
+          <li>{{ student.name }} — <span style="color:#555;">Age: {{ student.age }}</span></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="no-students">No students enrolled in this track.</p>
+    {% endif %}
+
+    <div style="text-align: center;">
+      <a href="{% url 'track_list' %}" class="back-btn">Back to Tracks</a>
+    </div>
+  </div>
+</body>
+</html>
